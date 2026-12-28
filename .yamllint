@@ -1,0 +1,13 @@
+---
+extends: default
+ignore: |
+  .github/CODEOWNERS
+  .venv/
+  venv/
+
+rules:
+  line-length:
+    max: 200
+
+  truthy:
+    allowed-values: ["true", "false", "on"]

@@ -1,0 +1,11 @@
+---
+name: Check pre commit
+on:
+  pull_request:
+    types: [edited, opened, reopened, synchronize]
+jobs:
+  pre-commit:
+    name: Check pre commit
+    permissions:
+      contents: read
+    uses: p-sin/github-actions/.github/workflows/reusable-pre-commit.yml@dd31a47a3c39080e06679b7b18fe97c6b46e019e

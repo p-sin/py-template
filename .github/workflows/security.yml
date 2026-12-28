@@ -1,56 +1,13 @@
 ---
-name: Security checks
-
+name: Security
 on:
-  pull_request:
-    paths-ignore:
-      - ".github/**"
-
-  push:
-    paths-ignore:
-      - ".github/**"
-
-permissions:
-  security-events: write
-  contents: read
-  actions: read
-
+    pull_request:
+        types: [edited, opened, reopened, synchronize]
 jobs:
-  trufflehog:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Secret Scanning
-        uses: trufflesecurity/trufflehog@main
-        with:
-          base: ""
-          head: ${{ github.ref_name }}
-          extra_args: --results=verified,unknown
-
-  bandit:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Perform Bandit Analysis
-        uses: PyCQA/bandit-action@v1
-
-  detect-secrets:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-
-      - name: Install detect-secrets
-        run: pip install detect-secrets
-
-      - name: Scan for secrets
-        run: detect-secrets scan --all-files > .secrets.baseline --exclude-files '.git*'
+    security:
+        name: Security
+        permissions:
+            security-events: write
+            contents: read
+            actions: read
+        uses: p-sin/github-actions/.github/workflows/reusable-security.yml@dd31a47a3c39080e06679b7b18fe97c6b46e019e

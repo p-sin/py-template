@@ -1,0 +1,16 @@
+---
+name: Dependency Review
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  dependency-review:
+    name: Dependency Review
+    permissions:
+      contents: read
+    uses: p-sin/github-actions/.github/workflows/reusable-dependency-review.yml@dd31a47a3c39080e06679b7b18fe97c6b46e019e

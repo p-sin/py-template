@@ -1,0 +1,14 @@
+---
+name: Python Unit Test
+on:
+  pull_request:
+    types: [edited, opened, reopened, synchronize]
+    paths: ["**/*.py"]
+jobs:
+  python-unit-test:
+    name: Python Unit Test
+    permissions:
+      contents: read
+    uses: p-sin/github-actions/.github/workflows/reusable-python-unit-test.yml@dd31a47a3c39080e06679b7b18fe97c6b46e019e
+    with:
+      cov_fail_under: 95

@@ -1,0 +1,11 @@
+---
+name: Python type check
+on:
+  pull_request:
+    types: [edited, opened, reopened, synchronize]
+jobs:
+  python-type-check:
+    name: Python type check
+    permissions:
+      contents: read
+    uses: p-sin/github-actions/.github/workflows/reusable-python-type.yml@dd31a47a3c39080e06679b7b18fe97c6b46e019e
