@@ -1,0 +1,12 @@
+---
+name: Python Linting
+on:
+  pull_request:
+    types: [edited, opened, reopened, synchronize]
+    paths: ['**/*.py']
+jobs:
+  lint_python:
+    name: Lint with Ruff
+    permissions:
+      contents: read
+    uses: p-sin/github-actions/.github/workflows/reusable-python-lint.yml@dd31a47a3c39080e06679b7b18fe97c6b46e019e

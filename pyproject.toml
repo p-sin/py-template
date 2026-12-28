@@ -3,42 +3,50 @@ requires = ["pdm-backend"]
 build-backend = "pdm.backend"
 
 [project]
-name = "py-template"
-version = "0.2.0"
-description = "A template repo for Python using uv providing config for workflows and pre-commit"
+name = "de-template"
+version = "0.1.0"
+description = "A template repo for Data Engineering projects"
 license = "MIT"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.13"
+
 dependencies = []
 
 [dependency-groups]
 dev = [
-    "isort>=6.0.1",
-    "mypy>=1.16.1",
-    "nox>=2025.5.1",
-    "pytest>=8.3.5",
-    "pytest-cov>=6.1.1",
-    "ruff>=0.12.2",
+    "mypy>=2.1.0",
+    "pytest-mypy-plugins>=4.1.0",
+    "ruff>=0.16.0",
+    "bandit>=1.9.4",
+    "detect-secrets>=1.5.0",
+    "yamllint>=1.38.0",
 ]
-
+test = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0"
+]
 
 [tool.uv]
 package = true
+exclude-newer = "7 days"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
 
 [project.scripts]
-template = "py_template.main:main"
+template = "template.main:main"
 
 [tool.mypy]
-mypy_path = ["src"]
 strict = true
-namespace_packages = false
-
+disallow_untyped_defs = true
+exclude = ["migrations", "dist", "build", "typings", "tests"]
+explicit_package_bases = true
+warn_unused_ignores = true
+show_error_codes = true
+mypy_path = "src"
 
 [tool.pytest.ini_options]
-addopts = "--cov=src --cov-report=term-missing"
-
-[tool.coverage.paths]
-source = ["src"]
+addopts = "--cov=src --cov-report=term-missing --cov-fail-under=95"
 
 [tool.coverage.run]
 branch = true
@@ -46,104 +54,19 @@ source = ["src"]
 
 [tool.coverage.report]
 show_missing = true
+include_namespace_packages = true
 
 
 [tool.ruff.lint]
-select = [
-    "A",   # flake8-builtins (redefinition of bultins)
-    "ANN", # flake8-annotations (type annotations are everywhere)
-    "ARG", # flake8-unused-arguments (unused argument in function/method/class/lambda)
-    "B",   # flake8-bugbear (bugs & design problems)
-    "B9",  # flake8-bugbear strict (bugs & design problems)
-    "BLE", # flake8-blind-except (no "except:" or "except Exception:")
-    # "COM", # flake8-commas (force trailing commas) -> unelegant
-    "C4",  # flake8-comprehensions (better list/set/dict comprehensions)
-    "C90", # McCabe (code complexity)
-    "D",   # pydocstyle (documentation style)
-    "DJ",  # flake8-django (practices on Django)
-    "DTZ", # flake8-datetimez (usage of unsafe naive datetime class)
-    "E",   # pycodestyle (violation of PEP-8)
-    "EM",  # flake8-errmsg (format error messages)
-    "EXE", # flake8-executable (executable permissions and shebangs)
-    "ERA", # eradicate (no commented-out code)
-    "F",   # pyflakes (invalid Python code)
-    "FBT", # flake8-boolean-trap (misusage of booleans in function declaration & calls)
-    "G",   # flake8-logging-format (logging format strings)
-    "I",   # isort (import order)
-    "ICN", # flake8-import-conventions (how certain packages should be imported or aliased)
-    # "INP", # flake8-no-pep420 (ban PEP-420 implicit namespace packages) -> long live implicit namespace packages!
-    "INT", # flake8-gettext (f-string resolved before function calls)
-    "ISC", # flake8-implicit-str-concat (string literal concatenation)
-    "N",   # pep8-naming (naming conventions)
-    "NPY", # NumPy-specific rules (e.g. deprecated-type-alias and legacy-random)
-    "PD",  # pandas-vet (pandas code)
-    "PIE", # flake8-pie (miscellaneous lints)
-    "PGH", # pygrep-hooks (miscellaneous lints, e.g. "use specific rule codes when using noqa")
-    "PL",  # Pylint (static code analyser)
-    "PT",  # flake8-pytest-style (style issues or inconsistencies with pytest-based tests)
-    "PTH", # flake8-use-pathlib (use of functions that can be replaced by pathlib module)
-    "PYI", # flake8-pyi (provide specializations for type hinting stub files)
-    "Q0",  # flake8-quotes (avoid escaping quotes)
-    "RSE", # flake8-raise (improvements for raise statements)
-    "RET", # flake8-return (check return values)
-    "RUF", # ruff-specific rules
-    "S",   # flake8-bandit (security)
-    "SIM", # flake8-simplify (tips to simplify the code)
-    "SLF", # flake8-self (private member access)
-    "T10", # flake8-debugger
-    "T20", # flake8-print (no print nor pprint)
-    "TCH", # flake8-type-checking (move import only intended for type-checking in "if TYPE_CHECKING" blocs)
-    "TID", # flake8-tidy-imports (ordonated imports)
-    "TRY", # tryceratops (exception handling AntiPatterns)
-    "UP",  # pyupgrade (upgrate syntax for newer versions of Python)
-    "YTT", # flake8-2020 (misuse of sys.version and sys.version_info)
-    "W",   # pycodestyle (violation of PEP-8)
-]
-ignore = [
-    "ANN401", # disallows Any, but some elements should be Any when they are external
-    "B024", # forces abstract classes to have at least one abstract method, but sometimes a class is virtually abstract
-    "D100", # Missing docstring in public module
-    "D105", # docstrings on magic methods, useless docstrings are well known
-    "D211", # incorrect blank line before class
-    "D401", # First line of docstring should be in imperative mood
-    "E501", # line size, but bug-bear already set it with a tolerance of 10% (B950)
-    "T201", # No print statements
-    "UP007" # ignore or-wise typing for py3.9 support
-]
-exclude = ["typings", "playground"]
+extend-select = ["E", "B", "UP", "SIM", "I", "PT", "RUF"]
+ignore = ["E501"]
 
-[tool.ruff.per-file-ignores]
-"docs/conf.py" = [
-    "A001", # redefine some builtins (like "copyright") is OK in docs
-]
-"noxfile.py" = [
-    "D402", # repeating the name of the function is OK for nox since it's to display it to the user
-    "D103" # Missing docstring in public function
-]
-"tests/*" = [
-    "ARG", # some arguments are unused in tests functions but useful (e.g. mocks)
-    "S101", # asserts are OK for tests
-    "SLF001" # accessing private members is OK for tests
-]
 
 [tool.lint.ruff.pydocstyle]
 convention = "google"
-
-[tool.lint.ruff.isort]
-known-first-party = ["src"]
 
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false
 line-ending = "auto"
-
-[tool.lint.isort]
-profile = "black"
-line_length = 88
-known_first_party = ["src"]
-
-[tool.lint.bandit]
-skips = [
-    "B101", # assert used
-]

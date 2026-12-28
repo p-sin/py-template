@@ -1,1 +1,1 @@
-"""Docstring for an init."""
+"""Init file."""
